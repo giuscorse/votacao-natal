@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melhor prato da Ceia</title>
+<meta name="theme-color" content="#0e3b2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pine:#0e3b2c;--pine2:#15503c;--pine3:#1d6a4f;--red:#c21f32;--red2:#a3182a;--gold:#f1c24b;--snow:#fffaf2;--ink:#1f1d1a;--muted:#6b665e;--line:#e8dfd0}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pine);color:var(--snow);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,#1f7a58 0,transparent 60%),radial-gradient(circle at 10% 90%,#0a2c21 0,transparent 50%);z-index:-2}
+h1,h2,.script{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:0 22px;font-weight:800;font-size:16px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red2)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #c99a2a}
+.btn-ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn-link{background:none;color:inherit;text-decoration:underline;min-height:44px;padding:0 6px;font-weight:700}
+input[type=text],input[type=password],input[inputmode]{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);padding:10px 14px;font-size:17px;background:#fff;color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+header{text-align:center;padding:28px 16px 8px;position:relative}
+.garland{display:block;width:100%;max-width:640px;height:auto;margin:0 auto -6px}
+header h1{font-size:clamp(38px,10vw,62px);color:var(--snow);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+header h1 span{color:var(--gold)}
+header p{margin:8px auto 0;max-width:34em;color:#d8eadf;font-size:17px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,110vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}*{animation:none!important;transition:none!important}}
+.panel{background:var(--snow);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.panel h2{font-size:30px;color:var(--pine)}
+.muted{color:var(--muted)}
+.banner{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;margin:18px 0}
+.banner svg{flex:none}
+.tabs{display:flex;gap:8px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(var(--pine) 75%,transparent)}
+.tab{flex:1;background:rgba(255,255,255,.1);color:var(--snow);display:flex;align-items:center;justify-content:center;gap:8px}
+.tab[aria-selected=true]{background:var(--snow);color:var(--pine)}
+.tab .ok{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:13px}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 12px}
+.cat-head h2{font-size:clamp(30px,7vw,40px);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--snow);color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.card .ph{aspect-ratio:4/3;background:#e9e1d2 center/cover no-repeat;display:grid;place-items:center}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:21px;line-height:1.2}
+.who{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600}
+.av{width:40px;height:40px;border-radius:50%;flex:none;background:var(--pine3) center/cover;color:#fff;display:grid;place-items:center;font-weight:800;border:2px solid var(--gold)}
+.card .act{margin-top:auto}
+.card .act button{width:100%}
+.card.mine{outline:4px solid var(--gold)}
+.ribbon{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--ink);font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px;display:flex;gap:6px;align-items:center}
+.done-note{background:#fff3cf;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700}
+.empty{text-align:center;padding:30px 10px;color:#d8eadf}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(92vw,420px);width:100%;background:var(--snow);color:var(--ink)}
+dialog::backdrop{background:rgba(5,20,14,.7)}
+dialog .ph{aspect-ratio:4/3;background:#e9e1d2 center/cover}
+dialog .in{padding:18px 20px 20px;display:grid;gap:12px}
+dialog h3{margin:0;font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>button{flex:1}
+.rank{display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--snow);color:var(--ink);border-radius:16px;padding:10px 14px 10px 10px}
+.rk .th{width:56px;height:56px;border-radius:12px;background:#e9e1d2 center/cover}
+.rk b{display:block;line-height:1.2}
+.rk .bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.rk .bar i{display:block;height:100%;background:var(--red)}
+.rk .n{font-weight:800;font-size:20px;color:var(--pine)}
+.winner{background:var(--snow);color:var(--ink);border-radius:24px;overflow:hidden;margin-bottom:12px;box-shadow:0 0 0 4px var(--gold),0 12px 30px rgba(0,0,0,.3)}
+.winner .ph{aspect-ratio:16/9;background:#e9e1d2 center/cover;position:relative}
+.winner .crown{position:absolute;left:14px;top:14px;background:var(--gold);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;display:flex;gap:8px;align-items:center}
+.winner .in{padding:14px 18px 18px}
+.winner h3{margin:0 0 6px;font-family:"Berkshire Swash",Georgia,serif;font-weight:400;font-size:32px;color:var(--red)}
+/* admin */
+.adm{display:grid;gap:16px;margin-top:16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#efe6d6;border-radius:999px;padding:5px}
+.seg button{background:transparent;color:var(--ink);min-height:44px;padding:0 6px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--pine);color:#fff}
+.chips{display:flex;gap:8px}
+.chips button{flex:1;background:#efe6d6;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.shot{display:grid;place-items:center;aspect-ratio:4/3;border:3px dashed #cdbfa6;border-radius:18px;background:#f3ecdf center/cover;color:var(--muted);font-weight:800;cursor:pointer;text-align:center;padding:10px}
+.shot.has{border-style:solid;border-color:var(--gold);color:transparent}
+.shot input,.avpick input{position:absolute;width:1px;height:1px;opacity:0}
+.avpick{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;color:var(--pine);min-height:56px}
+.avpick .av{width:56px;height:56px;background-color:#efe6d6;color:var(--muted);border-style:dashed}
+.form{display:grid;gap:12px}
+label.f{display:grid;gap:6px;font-weight:700}
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.li .th{width:52px;height:52px;border-radius:12px;background:#e9e1d2 center/cover}
+.li small{color:var(--muted);display:block}
+.li .btns{display:flex;gap:4px}
+.li .btns button{min-height:44px;padding:0 12px;background:#efe6d6;color:var(--ink);font-size:14px}
+.li .cnt{font-weight:800;color:var(--red);white-space:nowrap}
+.qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.qr #qr{background:#fff;padding:8px;border-radius:12px;width:148px;height:148px}
+.qr #qr img,.qr #qr canvas{width:132px!important;height:132px!important}
+.link{word-break:break-all;font-weight:700;color:var(--pine)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:50;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.err{color:var(--red);font-weight:700}
+.pinbox{max-width:420px;margin:24px auto}
+.voters{display:flex;flex-wrap:wrap;gap:6px}
+.voters span{background:#efe6d6;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-top:12px}
+.names button{background:#efe6d6;color:var(--ink);border-radius:14px;min-height:52px;padding:6px 12px;text-align:left;font-weight:800;line-height:1.2}
+.names button:disabled{background:#f5f0e6;color:#9b9488}
+.names button small{display:block;font-weight:600;font-size:13px}
+textarea{width:100%;min-height:110px;border-radius:14px;border:2px solid var(--line);padding:10px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.gl{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}
+.gl b{flex:1;min-width:120px}
+.gl small{color:var(--muted)}
+.gl button{min-height:40px;padding:0 12px;background:#efe6d6;color:var(--ink);font-size:14px}
+.tag{background:#fff3cf;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+.cd{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 40%,#1f7a58,#0a2c21);display:grid;place-items:center;text-align:center;color:var(--snow)}
+.cd .num{font-family:"Berkshire Swash",Georgia,serif;font-size:min(48vw,260px);line-height:1;color:var(--gold);text-shadow:0 8px 0 rgba(0,0,0,.25);animation:pop .9s ease-out both}
+.cd .msg{font-family:"Berkshire Swash",Georgia,serif;font-size:clamp(34px,9vw,60px);padding:0 20px;animation:pop .9s ease-out both}
+.cd p{color:#d8eadf;font-weight:700;margin:6px 0 0}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+footer{text-align:center;color:#a9c9b8;font-size:14px;margin-top:30px}
+@media(max-width:520px){.qr{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true" id="snow"></div>
+<header>
+  <svg class="garland" viewBox="0 0 640 70" aria-hidden="true">
+    <path d="M0 8 Q160 70 320 18 Q480 70 640 8" fill="none" stroke="#2f8a63" stroke-width="12" stroke-linecap="round"/>
+    <path d="M0 8 Q160 70 320 18 Q480 70 640 8" fill="none" stroke="#1d6a4f" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <g><circle cx="80" cy="36" r="9" fill="#c21f32"/><circle cx="160" cy="48" r="9" fill="#f1c24b"/><circle cx="240" cy="36" r="9" fill="#c21f32"/><circle cx="400" cy="36" r="9" fill="#f1c24b"/><circle cx="480" cy="48" r="9" fill="#c21f32"/><circle cx="560" cy="36" r="9" fill="#f1c24b"/></g>
+    <path d="M320 4 l6 13 14 1 -11 9 4 14 -13 -8 -13 8 4 -14 -11 -9 14 -1z" fill="#f1c24b"/>
+  </svg>
+  <h1>Melhor prato <span>da Ceia</span></h1>
+  <p id="sub">Natal 2026 · escolha seu salgado e seu doce favoritos</p>
+</header>
+<main class="wrap" id="app"><p class="empty">Carregando a ceia…</p></main>
+<footer>Feito com carinho para a ceia de 24 de dezembro</footer>
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const API = "https://loqqlzrmivsnltolotkq.supabase.co/rest/v1/rpc/";
+const KEY = "sb_publishable_S3Nk4xFotS2i4iq13J2XCQ_2ScUZzn5";
+const CATS = {salgado:{um:"Salgado",varios:"Salgados"},doce:{um:"Doce",varios:"Doces"}};
+const app = document.getElementById("app");
+const dlg = document.getElementById("dlg");
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeImg = u => (typeof u === "string" && u.startsWith("data:image/")) ? u : "";
+const bg = u => safeImg(u) ? `style="background-image:url('${safeImg(u)}')"` : "";
+const store = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+async function rpc(fn, args){
+  const r = await fetch(API + fn, {method:"POST", headers:{apikey:KEY, "Content-Type":"application/json"}, body:JSON.stringify(args || {})});
+  if(!r.ok) throw new Error("Falha de conexão (" + r.status + ")");
+  return r.json();
+}
+let toastT;
+function toast(msg){
+  document.querySelector(".toast")?.remove();
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; t.setAttribute("role","status");
+  document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 3200);
+}
+function initials(n){return String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()}
+function avatar(p){ return safeImg(p.foto_autor) ? `<span class="av" ${bg(p.foto_autor)}></span>` : `<span class="av">${esc(initials(p.autor))}</span>`; }
+const plate = `<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="38" r="26" fill="#fff" stroke="#cdbfa6" stroke-width="3"/><circle cx="36" cy="38" r="16" fill="none" stroke="#e2d6c1" stroke-width="2"/><path d="M8 14v16M4 14v10a4 4 0 0 0 8 0V14M64 14c-5 3-6 10-6 16h6v18" stroke="#b9a98d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const star = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.7-6.3 3.7 1.5-7L2 9.3l7-.8z" fill="currentColor"/></svg>`;
+const bell = `<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#f1c24b"/><circle cx="12" cy="19.5" r="2.2" fill="#c21f32"/></svg>`;
+
+(function snow(){
+  const s = document.getElementById("snow"); let h = "";
+  for(let i=0;i<28;i++){const z=2+Math.random()*5;h+=`<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*20}s"></i>`}
+  s.innerHTML = h;
+})();
+
+function deviceId(){
+  let d = store.get("natal_disp");
+  if(!d){
+    d = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""));
+    store.set("natal_disp", d);
+  }
+  return d;
+}
+
+/* ---------- imagem: reduz no próprio celular antes de salvar ---------- */
+function resize(file, max, q){
+  return new Promise((ok, fail) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth*r); c.height = Math.round(img.naturalHeight*r);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg", q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error("Não consegui abrir essa foto")); };
+    img.src = url;
+  });
+}
+
+/* ================= VOTAÇÃO (convidados) ================= */
+const lerEu = () => { try{ return JSON.parse(store.get("natal_eu")) || null; }catch(e){ return null; } };
+const V = {estado:null, versao:null, meus:{}, aba:"salgado", eu:lerEu(), timer:null, contando:false};
+
+async function carregarVotacao(forcar){
+  try{
+    const v = await rpc("natal_versao");
+    if(forcar || !V.estado || v.versao !== V.versao){
+      const [e, m] = await Promise.all([rpc("natal_estado"), rpc("natal_meus_votos", {p_dispositivo: deviceId()})]);
+      V.estado = e; V.versao = e.versao; V.meus = m || {};
+      if(location.hash !== "#admin") renderVotacao();
+    }
+  }catch(err){
+    if(!V.estado) app.innerHTML = `<div class="panel"><h2>Sem conexão</h2><p>Não consegui carregar a votação. Confira a internet e tente de novo.</p><button class="btn-red" id="retry">Tentar de novo</button></div>`, document.getElementById("retry").onclick = () => carregarVotacao(true);
+  }
+}
+
+function renderVotacao(){
+  const e = V.estado; if(!e) return;
+  if(e.status === "resultado") return mostrarResultado();
+  store.del("natal_rev");
+  if(V.eu && !e.convidados.some(g => g.id === V.eu.id)){ V.eu = null; store.del("natal_eu"); }
+  if(!V.eu) return escolherNome();
+  const temVoto = c => !!V.meus[c];
+  const banner = e.status === "fechada"
+    ? `<div class="banner">${bell}<div><b>A votação ainda não abriu.</b><br>Dá uma olhada nos pratos. Quando a Giu abrir, os botões de voto aparecem aqui.</div></div>`
+    : (temVoto("salgado") && temVoto("doce")
+      ? `<div class="banner">${star}<div><b>Prontinho, ${esc(V.eu.nome)}!</b> Seus dois votos estão registrados. O resultado aparece aqui quando a Giu revelar.</div></div>`
+      : `<div class="banner">${star}<div>Oi, <b>${esc(V.eu.nome)}</b>! Escolha 1 salgado e 1 doce. Depois de confirmar, não dá para trocar.</div></div>`);
+  const tabs = `<div class="tabs" role="tablist">${Object.keys(CATS).map(c => `<button class="tab" role="tab" data-aba="${c}" aria-selected="${V.aba===c}">${CATS[c].varios}${temVoto(c)?'<span class="ok" aria-label="votado">✓</span>':""}</button>`).join("")}</div>`;
+  const pratos = e.pratos.filter(p => p.categoria === V.aba);
+  const meu = V.meus[V.aba];
+  const cards = pratos.length ? `<div class="grid">${pratos.map(p => `
+    <article class="card${meu===p.id?" mine":""}">
+      ${meu===p.id?`<span class="ribbon">${star} Seu voto</span>`:""}
+      <div class="ph" ${bg(p.foto)}>${safeImg(p.foto)?"":plate}</div>
+      <div class="body"><h3>${esc(p.nome)}</h3>
+        <div class="who">${avatar(p)}<span>feito por ${esc(p.autor)}</span></div>
+        ${e.status==="aberta" && !meu ? `<div class="act"><button class="btn-red" data-votar="${esc(p.id)}">Votar neste</button></div>`:""}
+      </div></article>`).join("")}</div>`
+    : `<p class="empty">Os ${CATS[V.aba].varios.toLowerCase()} ainda não foram cadastrados.</p>`;
+  app.innerHTML = banner + tabs + `<div class="cat-head"><h2>${CATS[V.aba].varios}</h2>${meu?'<span class="done-note">Seu voto nesta categoria já foi registrado</span>':""}</div>` + cards +
+    (Object.keys(V.meus).length ? "" : `<p style="text-align:center;margin-top:24px"><button class="btn-link" id="trocanome">Não é ${esc(V.eu.nome)}? Trocar nome</button></p>`);
+  app.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => { V.aba = b.dataset.aba; renderVotacao(); window.scrollTo({top:app.offsetTop-10}); });
+  app.querySelectorAll("[data-votar]").forEach(b => b.onclick = () => confirmarVoto(pratos.find(p => p.id === b.dataset.votar)));
+  const tn = document.getElementById("trocanome"); if(tn) tn.onclick = () => { V.eu = null; store.del("natal_eu"); renderVotacao(); };
+}
+
+function escolherNome(){
+  const gs = V.estado.convidados;
+  if(!gs.length){ app.innerHTML = `<div class="panel pinbox"><h2>Quase lá!</h2><p>A lista de convidados ainda está sendo montada. Volte daqui a pouquinho.</p></div>`; return; }
+  const ambos = g => g.votou.includes("salgado") && g.votou.includes("doce");
+  app.innerHTML = `<div class="panel"><h2>Quem é você?</h2><p style="margin:6px 0 10px">Toque no seu nome. Cada pessoa vota uma vez no melhor salgado e uma vez no melhor doce, pelo próprio celular.</p>
+    ${gs.length > 12 ? '<input type="text" id="busca" placeholder="Procurar meu nome" aria-label="Procurar meu nome" autocomplete="off">' : ""}
+    <div class="names" id="names">${gs.map(g => `<button data-g="${esc(g.id)}" data-n="${esc(g.nome.toLowerCase())}" ${ambos(g)?"disabled":""}>${esc(g.nome)}${ambos(g)?"<small>já votou</small>":""}</button>`).join("")}</div>
+    <p class="muted" style="margin-top:14px">Não achou seu nome? Fale com a Giu.</p></div>`;
+  const busca = document.getElementById("busca");
+  if(busca) busca.oninput = () => { const q = busca.value.trim().toLowerCase(); app.querySelectorAll("[data-n]").forEach(b => b.hidden = q && !b.dataset.n.includes(q)); };
+  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+    const g = gs.find(x => x.id === b.dataset.g);
+    dlg.innerHTML = `<div class="in"><h3>Você é ${esc(g.nome)}?</h3><p class="muted" style="margin:0">Seus votos ficam no seu nome e neste celular.</p><div class="row"><button class="btn-ghost" id="nao">Não</button><button class="btn-red" id="sim">Sou eu</button></div></div>`;
+    dlg.showModal(); document.getElementById("nao").onclick = () => dlg.close();
+    document.getElementById("sim").onclick = () => { dlg.close(); V.eu = {id:g.id, nome:g.nome}; store.set("natal_eu", JSON.stringify(V.eu)); renderVotacao(); window.scrollTo({top:0}); };
+  });
+}
+
+function confirmarVoto(p){
+  if(!p) return;
+  dlg.innerHTML = `<div class="ph" ${bg(p.foto)}></div><div class="in"><h3>Votar em ${esc(p.nome)}?</h3>
+    <p class="muted" style="margin:0">Feito por ${esc(p.autor)}. Seu voto de ${CATS[p.categoria].um.toLowerCase()} não pode ser trocado depois.</p>
+    <div class="row"><button class="btn-ghost" id="nao">Voltar</button><button class="btn-red" id="sim">Confirmar voto</button></div></div>`;
+  dlg.showModal();
+  document.getElementById("nao").onclick = () => dlg.close();
+  document.getElementById("sim").onclick = async ev => {
+    ev.target.disabled = true; ev.target.textContent = "Enviando…";
+    try{
+      const r = await rpc("natal_votar", {p_dispositivo: deviceId(), p_convidado: V.eu.id, p_prato: p.id});
+      dlg.close();
+      if(r.ok){ V.meus[r.categoria] = p.id; toast("Voto registrado! Obrigado, " + V.eu.nome + "."); const outra = r.categoria === "salgado" ? "doce" : "salgado"; if(!V.meus[outra]) V.aba = outra; renderVotacao(); window.scrollTo({top:0,behavior:"smooth"}); }
+      else {
+        const msg = {fechada:"A votação não está aberta agora.", ja_votou_celular:"Este celular já votou nessa categoria.", ja_votou_nome:V.eu.nome + " já votou nessa categoria.", outro_celular:"O nome " + V.eu.nome + " já votou por outro celular. Se não foi você, fale com a Giu.", convidado:"Seu nome saiu da lista. Escolha de novo.", prato:"Esse prato não está mais na lista."}[r.motivo] || "Não deu para registrar o voto.";
+        toast(msg); await carregarVotacao(true);
+      }
+    }catch(err){ dlg.close(); toast("Sem conexão. Tente de novo em instantes."); }
+  };
+}
+
+function confete(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("div"); c.className = "confetti"; const cores = ["#f1c24b","#c21f32","#fffaf2","#2f8a63"];
+  c.innerHTML = Array.from({length:70}, () => `<i style="left:${Math.random()*100}%;background:${cores[Math.floor(Math.random()*4)]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s;transform:rotate(${Math.random()*360}deg)"></i>`).join("");
+  document.body.appendChild(c); setTimeout(() => c.remove(), 6500);
+}
+function mostrarResultado(){
+  if(store.get("natal_rev") === "1" || V.contando){ if(!V.contando) renderResultado(); return; }
+  V.contando = true;
+  const o = document.createElement("div"); o.className = "cd"; o.setAttribute("role","status"); document.body.appendChild(o);
+  const passos = [`<div><p>Os campeões da ceia são revelados em…</p><div class="num">3</div></div>`, `<div class="num">2</div>`, `<div class="num">1</div>`, `<div class="msg">E os campeões são…</div>`];
+  let i = 0; const passo = () => {
+    if(i < passos.length){ o.innerHTML = passos[i++]; setTimeout(passo, i === passos.length ? 1600 : 1000); return; }
+    o.remove(); V.contando = false; store.set("natal_rev", "1"); renderResultado(); window.scrollTo({top:0}); confete();
+  };
+  passo();
+}
+function ranking(pratos){ return [...pratos].sort((a,b) => (b.votos||0) - (a.votos||0)); }
+function renderResultado(){
+  const e = V.estado;
+  const bloco = c => {
+    const ps = ranking(e.pratos.filter(p => p.categoria === c)); if(!ps.length) return "";
+    const max = Math.max(1, ...ps.map(p => p.votos||0)); const top = ps[0].votos||0;
+    const vencedores = ps.filter(p => (p.votos||0) === top && top > 0);
+    return `<section style="margin-top:22px"><div class="cat-head"><h2>${CATS[c].um === "Doce" ? "Melhor doce" : "Melhor salgado"}</h2></div>
+      ${vencedores.map(w => `<div class="winner"><div class="ph" ${bg(w.foto)}><span class="crown">${star} ${vencedores.length>1?"Empate no 1º lugar":"Campeão da ceia"}</span></div>
+        <div class="in"><h3>${esc(w.nome)}</h3><div class="who">${avatar(w)}<span>feito por ${esc(w.autor)} · ${w.votos} ${w.votos===1?"voto":"votos"}</span></div></div></div>`).join("")}
+      <div class="rank">${ps.filter(p => !vencedores.includes(p)).map((p,i) => `<div class="rk"><span class="th" ${bg(p.foto)}></span><div><b>${esc(p.nome)}</b><span class="muted">${esc(p.autor)}</span><div class="bar"><i style="width:${Math.round((p.votos||0)/max*100)}%"></i></div></div><span class="n">${p.votos||0}</span></div>`).join("")}</div></section>`;
+  };
+  app.innerHTML = `<div class="banner">${bell}<div><b>E os campeões da ceia são…</b></div></div>` + bloco("salgado") + bloco("doce");
+}
+
+/* ================= ADMIN (Giu) ================= */
+const A = {pin:store.get("natal_pin")||"", cat:"salgado", foto:null, fotoAutor:null, editando:null, estado:null, res:null, timer:null};
+
+async function entrarAdmin(){
+  if(!A.pin) return telaPin();
+  try{
+    const r = await rpc("natal_admin_entrar", {p_pin: A.pin});
+    if(!r.ok){ store.del("natal_pin"); A.pin = ""; return telaPin(r.motivo === "bloqueado" ? "Muitas tentativas erradas. Espere 10 minutos." : ""); }
+    await atualizarAdmin(); renderAdmin();
+    clearInterval(A.timer); A.timer = setInterval(async () => { if(location.hash !== "#admin") return; const sal = A.res; await atualizarAdmin(); if(JSON.stringify(sal) !== JSON.stringify(A.res)) renderAdminLista(); }, 8000);
+  }catch(err){ app.innerHTML = `<div class="panel pinbox"><h2>Sem conexão</h2><p>Confira a internet.</p><button class="btn-red" onclick="location.reload()">Tentar de novo</button></div>`; }
+}
+function telaPin(msg){
+  app.innerHTML = `<div class="panel pinbox"><h2>Área da Giu</h2><p>Digite o PIN para cadastrar os pratos e controlar a votação.</p>
+    <form id="fp" class="form"><input type="password" id="pin" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN" required>
+    ${msg?`<p class="err">${esc(msg)}</p>`:""}<button class="btn-red" type="submit">Entrar</button></form>
+    <p><a href="#" style="color:var(--pine);font-weight:700">Ir para a votação</a></p></div>`;
+  document.getElementById("fp").onsubmit = async ev => {
+    ev.preventDefault(); const pin = document.getElementById("pin").value.trim();
+    const r = await rpc("natal_admin_entrar", {p_pin: pin}).catch(() => ({ok:false, motivo:"rede"}));
+    if(r.ok){ A.pin = pin; store.set("natal_pin", pin); entrarAdmin(); }
+    else telaPin(r.motivo === "bloqueado" ? "Muitas tentativas erradas. Espere 10 minutos." : r.motivo === "rede" ? "Sem conexão." : "PIN incorreto.");
+  };
+}
+async function atualizarAdmin(){
+  const [e, r] = await Promise.all([rpc("natal_estado"), rpc("natal_admin_resultados", {p_pin: A.pin})]);
+  A.estado = e; A.res = r.ok ? r : {contagem:{}, eleitores:[]};
+}
+async function acaoAdmin(fn, args, okMsg){
+  try{
+    const r = await rpc(fn, Object.assign({p_pin: A.pin}, args));
+    if(!r.ok){ toast(r.motivo === "pin" ? "PIN não confere. Entre de novo." : r.motivo === "bloqueado" ? "Bloqueado por 10 minutos." : "Não deu certo."); if(r.motivo==="pin"){store.del("natal_pin");A.pin="";telaPin();} return null; }
+    if(okMsg) toast(okMsg); await atualizarAdmin(); return r;
+  }catch(err){ toast("Sem conexão. Nada foi salvo."); return null; }
+}
+
+function linkVoto(){ return location.href.split("#")[0]; }
+function renderAdmin(){
+  const st = A.estado.status;
+  app.innerHTML = `<div class="adm">
+    <section class="panel"><h2>Votação</h2><p class="muted" style="margin-top:4px">Abra na hora da ceia. Depois toque em Resultado para todo mundo ver os campeões.</p>
+      <div class="seg" role="group" aria-label="Situação da votação">${[["fechada","Fechada"],["aberta","Aberta"],["resultado","Resultado"]].map(([k,t]) => `<button data-st="${k}" aria-pressed="${st===k}">${t}</button>`).join("")}</div>
+      <div class="qr" style="margin-top:16px"><div id="qr" aria-label="QR code da votação"></div><div><b>Link para os convidados</b><p class="link" id="lnk"></p><div class="row"><button class="btn-gold" id="cp">Copiar link</button><a class="btn-link" href="#" style="display:inline-flex;align-items:center;color:var(--pine)">Ver como convidado</a></div></div></div>
+    </section>
+    <section class="panel" id="novo"></section>
+    <section class="panel"><h2>Convidados</h2><p class="muted" style="margin:4px 0 10px">Cada convidado escolhe o próprio nome para votar, e cada nome vota uma vez.</p>
+      <form id="fcv" class="form"><textarea id="cv" placeholder="Um nome por linha, como a família chama"></textarea><button class="btn-red" type="submit">Adicionar convidados</button></form>
+      <div id="glista" style="margin-top:10px"></div></section>
+    <section class="panel"><h2>Pratos e votos</h2><div id="lista"></div></section>
+    <section class="panel"><h2>Ajustes</h2>
+      <div class="row" style="margin-top:10px"><button class="btn-ghost" id="zerar" style="color:var(--red)">Apagar todos os votos</button><button class="btn-ghost" id="tpin">Trocar PIN</button><button class="btn-ghost" id="sair">Sair</button></div></section>
+  </div>`;
+  document.getElementById("lnk").textContent = linkVoto();
+  try{ new QRCode(document.getElementById("qr"), {text: linkVoto(), width: 132, height: 132, colorDark:"#0e3b2c", colorLight:"#ffffff"}); }catch(e){ document.getElementById("qr").style.display = "none"; }
+  document.getElementById("cp").onclick = async () => { try{ await navigator.clipboard.writeText(linkVoto()); toast("Link copiado"); }catch(e){ toast("Segure o link para copiar"); } };
+  app.querySelectorAll("[data-st]").forEach(b => b.onclick = async () => { const s = b.dataset.st; if(await acaoAdmin("natal_admin_status", {p_status:s}, {fechada:"Votação fechada",aberta:"Votação aberta!",resultado:"Resultado revelado para todos"}[s])) renderAdmin(); });
+  document.getElementById("zerar").onclick = () => confirmar("Apagar todos os votos?", "Os pratos e os convidados continuam. Use isso só se fizer um teste antes da ceia.", "Apagar votos", async () => { if(await acaoAdmin("natal_admin_zerar_votos", {}, "Votos apagados")) renderAdminLista(); });
+  document.getElementById("tpin").onclick = trocarPin;
+  document.getElementById("fcv").onsubmit = async ev => { ev.preventDefault(); const nomes = document.getElementById("cv").value.split(/\n|,/).map(x => x.trim()).filter(Boolean); if(!nomes.length) return;
+    const r = await acaoAdmin("natal_admin_add_convidados", {p_nomes: nomes}); if(r){ toast(r.adicionados === 1 ? "1 convidado adicionado" : r.adicionados + " convidados adicionados"); document.getElementById("cv").value = ""; renderAdminLista(); } };
+  document.getElementById("sair").onclick = () => { store.del("natal_pin"); A.pin = ""; clearInterval(A.timer); telaPin(); };
+  renderForm(); renderAdminLista();
+}
+
+function renderForm(){
+  const ed = A.editando ? A.estado.pratos.find(p => p.id === A.editando) : null;
+  const fotoAtual = A.foto || ed?.foto, autorAtual = A.fotoAutor || ed?.foto_autor;
+  const box = document.getElementById("novo");
+  box.innerHTML = `<h2>${ed ? "Editar prato" : "Cadastrar prato"}</h2>
+    <form id="fpr" class="form" style="margin-top:10px">
+      <div class="chips" role="group" aria-label="Categoria">${Object.keys(CATS).map(c => `<button type="button" data-cat="${c}" aria-pressed="${A.cat===c}">${CATS[c].um}</button>`).join("")}</div>
+      <label class="shot${safeImg(fotoAtual)?" has":""}" id="shot" ${bg(fotoAtual)} style="position:relative">${safeImg(fotoAtual)?"Trocar foto":"Toque para tirar a foto do prato"}<input type="file" accept="image/*" id="ff"></label>
+      <label class="f">Nome do prato<input type="text" id="pn" maxlength="80" required value="${esc(ed?.nome||"")}" placeholder="Ex.: Bacalhoada da vó"></label>
+      <label class="f">Quem fez<input type="text" id="pa" maxlength="60" required value="${esc(ed?.autor||"")}" placeholder="Ex.: Tia Rosa"></label>
+      <label class="avpick" style="position:relative"><span class="av" ${bg(autorAtual)}>${safeImg(autorAtual)?"":"+"}</span><span>${safeImg(autorAtual)?"Trocar foto de quem fez":"Foto de quem fez (opcional)"}</span><input type="file" accept="image/*" id="fa"></label>
+      <div class="row"><button class="btn-red" type="submit" id="salvar">${ed ? "Salvar alterações" : "Salvar prato"}</button>${ed?'<button type="button" class="btn-ghost" id="cancel">Cancelar</button>':""}</div>
+    </form>`;
+  box.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { A.cat = b.dataset.cat; box.querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", x.dataset.cat === A.cat)); });
+  document.getElementById("ff").onchange = async ev => { const f = ev.target.files[0]; if(!f) return; try{ A.foto = await resize(f, 1000, .78); const s = document.getElementById("shot"); s.classList.add("has"); s.style.backgroundImage = `url('${A.foto}')`; s.firstChild.textContent = "Trocar foto"; }catch(e){ toast(e.message); } };
+  document.getElementById("fa").onchange = async ev => { const f = ev.target.files[0]; if(!f) return; try{ A.fotoAutor = await resize(f, 320, .8); const av = box.querySelector(".avpick .av"); av.style.backgroundImage = `url('${A.fotoAutor}')`; av.textContent = ""; }catch(e){ toast(e.message); } };
+  const c = document.getElementById("cancel"); if(c) c.onclick = () => { A.editando = null; A.foto = A.fotoAutor = null; renderForm(); };
+  document.getElementById("fpr").onsubmit = async ev => {
+    ev.preventDefault();
+    const nome = document.getElementById("pn").value.trim(), autor = document.getElementById("pa").value.trim();
+    if(!nome || !autor) return;
+    const b = document.getElementById("salvar"); b.disabled = true; b.textContent = "Salvando…";
+    const r = await acaoAdmin("natal_admin_salvar_prato", {p_id: A.editando, p_categoria: A.cat, p_nome: nome, p_autor: autor, p_foto: A.foto, p_foto_autor: A.fotoAutor}, A.editando ? "Prato atualizado" : nome + " cadastrado!");
+    if(r){ A.editando = null; A.foto = A.fotoAutor = null; renderForm(); renderAdminLista(); }
+    else { b.disabled = false; b.textContent = "Tentar de novo"; }
+  };
+}
+
+function renderAdminLista(){
+  const el = document.getElementById("lista"); if(!el || !A.estado) return;
+  const cont = A.res?.contagem || {};
+  el.innerHTML = Object.keys(CATS).map(c => { const ps = A.estado.pratos.filter(p => p.categoria === c);
+    return `<h3 style="margin:14px 0 4px;color:var(--red)">${CATS[c].varios} <span class="muted" style="font-weight:600">(${ps.length})</span></h3>
+    <div class="list">${ps.length ? ps.map(p => `<div class="li"><span class="th" ${bg(p.foto)}></span><div><b>${esc(p.nome)}</b><small>${esc(p.autor)}</small><span class="cnt">${cont[p.id]||0} ${(cont[p.id]||0)===1?"voto":"votos"}</span></div>
+      <div class="btns"><button data-ed="${esc(p.id)}">Editar</button><button data-del="${esc(p.id)}" aria-label="Apagar ${esc(p.nome)}">Apagar</button></div></div>`).join("") : '<p class="muted">Nenhum ainda.</p>'}</div>`; }).join("") +
+    "";
+  const gl = document.getElementById("glista"); const gs = A.estado.convidados || [];
+  const votaram = gs.filter(g => g.votou.length).length;
+  gl.innerHTML = gs.length ? `<p style="margin:0 0 4px;font-weight:800">${votaram} de ${gs.length} já votaram</p>` + gs.map(g => `<div class="gl"><b>${esc(g.nome)}</b>${g.votou.length ? `<span class="tag">votou: ${esc(g.votou.map(c => CATS[c].um.toLowerCase()).join(" e "))}</span><button data-lib="${esc(g.id)}">Liberar votos</button>` : '<small>ainda não votou</small>'}<button data-rm="${esc(g.id)}" aria-label="Remover ${esc(g.nome)}">Remover</button></div>`).join("") : '<p class="muted">Nenhum convidado ainda.</p>';
+  gl.querySelectorAll("[data-lib]").forEach(b => b.onclick = () => { const g = gs.find(x => x.id === b.dataset.lib); confirmar("Liberar os votos de " + g.nome + "?", "Os votos dessa pessoa são apagados e ela pode votar de novo. Use se alguém votou no nome errado.", "Liberar votos", async () => { if(await acaoAdmin("natal_admin_liberar_convidado", {p_id: g.id}, "Votos de " + g.nome + " liberados")) renderAdminLista(); }); });
+  gl.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const g = gs.find(x => x.id === b.dataset.rm); confirmar("Remover " + g.nome + " da lista?", "Os votos dessa pessoa também somem.", "Remover", async () => { if(await acaoAdmin("natal_admin_apagar_convidado", {p_id: g.id}, g.nome + " removido")) renderAdminLista(); }); });
+  el.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { const p = A.estado.pratos.find(x => x.id === b.dataset.ed); A.editando = p.id; A.cat = p.categoria; A.foto = A.fotoAutor = null; renderForm(); document.getElementById("novo").scrollIntoView({behavior:"smooth"}); });
+  el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const p = A.estado.pratos.find(x => x.id === b.dataset.del); confirmar("Apagar " + p.nome + "?", "Os votos desse prato também somem.", "Apagar prato", async () => { if(await acaoAdmin("natal_admin_apagar_prato", {p_id: p.id}, "Prato apagado")) renderAdminLista(); }); });
+}
+
+function confirmar(titulo, texto, botao, fn){
+  dlg.innerHTML = `<div class="in"><h3>${esc(titulo)}</h3><p class="muted" style="margin:0">${esc(texto)}</p><div class="row"><button class="btn-ghost" id="nao">Voltar</button><button class="btn-red" id="sim">${esc(botao)}</button></div></div>`;
+  dlg.showModal(); document.getElementById("nao").onclick = () => dlg.close();
+  document.getElementById("sim").onclick = async () => { dlg.close(); await fn(); };
+}
+function trocarPin(){
+  dlg.innerHTML = `<form class="in" id="ftp"><h3>Trocar PIN</h3><input type="password" inputmode="numeric" id="np" placeholder="Novo PIN (4 dígitos ou mais)" aria-label="Novo PIN" minlength="4" required><div class="row"><button type="button" class="btn-ghost" id="nao">Voltar</button><button class="btn-red" type="submit">Salvar PIN</button></div></form>`;
+  dlg.showModal(); document.getElementById("nao").onclick = () => dlg.close();
+  document.getElementById("ftp").onsubmit = async ev => { ev.preventDefault(); const n = document.getElementById("np").value.trim(); dlg.close();
+    const r = await acaoAdmin("natal_admin_trocar_pin", {p_novo: n}, "PIN trocado"); if(r){ A.pin = n; store.set("natal_pin", n); } };
+}
+
+/* ---------- rotas ---------- */
+function rota(){
+  dlg.open && dlg.close();
+  if(location.hash === "#admin"){ document.getElementById("sub").textContent = "Área da Giu · cadastro e controle"; entrarAdmin(); }
+  else { document.getElementById("sub").textContent = "Natal 2026 · escolha seu salgado e seu doce favoritos"; clearInterval(A.timer); if(V.estado) renderVotacao(); carregarVotacao(true); }
+}
+window.addEventListener("hashchange", rota);
+rota();
+setInterval(() => { if(location.hash !== "#admin" && !document.hidden) carregarVotacao(false); }, 5000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden && location.hash !== "#admin") carregarVotacao(false); });
+}
+</script>
+</body>
+</html>
